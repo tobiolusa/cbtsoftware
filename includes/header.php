@@ -3,6 +3,7 @@
  * App shell header. Set before including:
  *   $pageTitle  (string)  page heading
  *   $activeNav  (string)  key of the active nav item
+ *   $pageHeading  (optional string) H1 text if different from $pageTitle
  *   $pageSubtitle (optional string)
  *   $pageActions  (optional HTML string) buttons shown beside the title
  *   $bodyClass  (optional string)
@@ -115,7 +116,7 @@ $initials = implode('', array_map(fn($w) => mb_substr($w, 0, 1), array_slice(pre
     <main class="content">
       <div class="page-head">
         <div>
-          <h1><?= e($pageTitle) ?></h1>
+          <h1><?= e($pageHeading ?? $pageTitle) ?></h1>
           <?php if (!empty($pageSubtitle)): ?><p class="page-sub"><?= e($pageSubtitle) ?></p><?php endif; ?>
         </div>
         <?php if (!empty($pageActions)): ?><div class="page-actions"><?= $pageActions ?></div><?php endif; ?>
