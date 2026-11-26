@@ -520,7 +520,7 @@ p { margin: 0; }
 .timer.is-critical .icon { color: #fff; }
 @keyframes pulse { 50% { opacity: .55; } }
 
-.exam-main { flex: 1; display: grid; grid-template-columns: 280px 1fr; gap: 20px; padding: 24px; max-width: 1240px; width: 100%; margin: 0 auto; }
+.exam-main { flex: 1; display: grid; align-content: start; grid-template-columns: 280px 1fr; gap: 20px; padding: 24px; max-width: 1240px; width: 100%; margin: 0 auto; }
 .exam-main > * { min-width: 0; }
 .qnav-card { align-self: start; position: sticky; top: 88px; }
 .qnav-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
