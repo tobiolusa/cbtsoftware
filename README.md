@@ -104,7 +104,19 @@ cbt-system/
 └── api/save-answer.php      AJAX answer saving
 ```
 
-## 8. Troubleshooting
+## 8. Deploy to Railway (public URL)
+
+The repo includes a `Dockerfile`, so Railway builds and runs it with no extra setup. On the first start the app creates the tables and demo data automatically (`docker/init-db.php`). Later deploys never touch existing data.
+
+1. In Railway: **New Project → Deploy from GitHub repo →** choose this repo.
+2. In the same project: **+ Create → Database → MySQL**.
+3. Open the app service → **Variables → New Variable**: name `MYSQL_URL`, value `${{MySQL.MYSQL_URL}}`. Railway fills in the database's connection string.
+4. App service → **Settings → Networking → Generate Domain**. You get a public `https://….up.railway.app` URL.
+5. Wait for the deploy to finish (Deployments tab), then open the URL and sign in with the demo accounts above.
+
+To reset the demo data on Railway, add the variable `CBT_RESET_DB=1`, let it redeploy once, then remove the variable.
+
+## 9. Troubleshooting
 
 - **"Database connection failed"**: MySQL isn't running, or the credentials in `config/database.php` are wrong.
 - **Timer looks off by hours**: the app uses the `Africa/Lagos` timezone (set in `includes/auth.php`). Change it to your local zone if needed.
