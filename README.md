@@ -59,7 +59,7 @@ Seed data includes 4 subjects (CSC101–CSC401), 60 questions (15 per subject, m
 
 **Administrator**: summary dashboard; create, edit, activate and deactivate users (cannot change own role); manage subjects (delete is blocked while questions or exams use one); system-wide reports with grade distribution and per-subject averages.
 
-**Examiner**: question bank with subject, difficulty and author filters; add, edit and delete questions ("Save and add another"; delete is blocked while a question is in use); create and edit exams (question count is checked against the bank live and on submit, and the end time must be after the start); results per exam with sorting and statistics (total, average, highest, lowest, pass rate at 50%).
+**Examiner**: question bank with subject, difficulty and author filters; add, edit and delete questions ("Save and add another"; delete is blocked while a question is in use); **bulk upload** of up to 500 questions from a CSV file or rows pasted from Excel/Google Sheets, with a preview that checks every row (bad rows and duplicates are skipped; nothing is saved until you confirm) and a downloadable template; create and edit exams (question count is checked against the bank live and on submit, and the end time must be after the start); results per exam with sorting and statistics (total, average, highest, lowest, pass rate at 50%).
 
 **Candidate**: open exams with a start confirmation; the exam interface; instant result with grade, time taken and a score ring; full results history.
 
@@ -99,7 +99,7 @@ cbt-system/
 ├── logout.php
 ├── dashboard/               admin.php, examiner.php, candidate.php
 ├── admin/                   users, create-user, edit-user, subjects, reports
-├── examiner/                questions, add/edit/delete-question, exams, create/edit-exam, exam-results
+├── examiner/                questions, add/edit/delete-question, import-questions (bulk CSV), exams, create/edit-exam, exam-results
 ├── candidate/               available-exams, take-exam, submit-exam, result, my-results
 └── api/save-answer.php      AJAX answer saving
 ```
