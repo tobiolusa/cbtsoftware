@@ -702,3 +702,22 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Exam full-screen gate ---------- */
+.fs-gate {
+  position: fixed; inset: 0; z-index: 90;
+  background: var(--bg);
+  display: grid; place-items: center; padding: 24px;
+}
+.fs-card {
+  width: 100%; max-width: 460px; text-align: center;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+  padding: 32px 28px;
+}
+.fs-card .brand-logo { width: 64px; height: 64px; margin: 0 auto 16px; }
+.fs-card h2 { font-size: 20px; margin-bottom: 8px; }
+.fs-card p { color: var(--text-2); margin-bottom: 20px; }
+.fs-card .fs-note { margin: 14px 0 0; font-size: 13px; }
+.fs-gate.is-warning .fs-card { border-color: var(--warning); }
+.fs-gate.is-warning h2 { color: var(--warning-text); }

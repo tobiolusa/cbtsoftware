@@ -144,6 +144,16 @@ header('Cache-Control: no-store');
   </form>
 </div>
 
+<div class="fs-gate" id="fs-gate" role="dialog" aria-modal="true" aria-labelledby="fs-title" hidden>
+  <div class="fs-card">
+    <img class="brand-logo" src="<?= e(url('assets/img/logo.png')) ?>" alt="" width="64" height="64">
+    <h2 id="fs-title">This exam runs in full screen</h2>
+    <p id="fs-text">Your exam will open in full screen. Do not leave full screen or switch tabs until you submit — every exit is recorded.</p>
+    <button type="button" class="btn btn-primary btn-lg" id="btn-fullscreen"><?= icon('play') ?><span id="fs-btn-text">Enter full screen and begin</span></button>
+    <p class="fs-note muted">The timer is already running.</p>
+  </div>
+</div>
+
 <div class="modal" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
   <div class="modal-card">
     <div class="modal-head">
