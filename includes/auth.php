@@ -4,6 +4,7 @@
  * Include this at the top of every page.
  */
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/icons.php';
 
 date_default_timezone_set('Africa/Lagos');
 
