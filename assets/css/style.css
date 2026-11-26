@@ -480,6 +480,37 @@ p { margin: 0; }
 .dist-row .v { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 
+/* ---------- Bulk question upload ---------- */
+.import-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+.dropzone {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+  padding: 32px 20px;
+  border: 1.5px dashed var(--line-strong); border-radius: var(--radius);
+  background: var(--surface-2); cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.dropzone:hover, .dropzone.is-over { border-color: var(--primary); background: var(--primary-soft); }
+.dropzone.has-file { border-style: solid; border-color: var(--success); background: var(--success-soft); }
+.dropzone input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.dropzone strong { font-weight: 600; }
+.dz-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; color: var(--primary); margin-bottom: 4px; }
+.paste-box { margin-top: 16px; }
+.paste-box summary { cursor: pointer; font-weight: 500; color: var(--primary); font-size: 13px; }
+.paste-box textarea { margin-top: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+.import-help code, .field .hint code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--surface-3); padding: 1px 5px; border-radius: 4px; color: var(--text); }
+.spec-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+.spec-table td { padding: 7px 0; border-top: 1px solid var(--line); vertical-align: top; color: var(--text-2); }
+.spec-table td:first-child { padding-right: 10px; white-space: nowrap; }
+.import-bar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin: 20px 0 14px; padding: 14px 16px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
+}
+.import-bar span { margin-right: auto; color: var(--text-2); }
+.row-errors { margin: 4px 0 0; padding-left: 16px; color: var(--danger-text); font-size: 12px; }
+.import-duplicate .row-errors { color: var(--warning-text); }
+.table tbody tr.import-invalid td { background: #fffafa; }
+
 /* ==========================================================================
    Exam-taking interface
    ========================================================================== */
@@ -615,6 +646,7 @@ p { margin: 0; }
   .topbar { padding: 0 20px; }
   .content { padding: 24px 20px; }
   .result-layout { grid-template-columns: 1fr; }
+  .import-layout { grid-template-columns: 1fr; }
   .exam-main { grid-template-columns: 220px 1fr; padding: 16px; gap: 16px; }
   .qnav { grid-template-columns: repeat(4, 1fr); }
 }
