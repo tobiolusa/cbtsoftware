@@ -11,12 +11,13 @@ require_once __DIR__ . '/icons.php';
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="<?= e(url('assets/img/favicon.png')) ?>">
 <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
 </head>
 <body class="auth-body">
 <div class="auth-wrap">
   <div class="auth-card">
     <div class="auth-brand">
-      <span class="brand-mark"><?= icon('logo', 18) ?></span>
-      <span class="brand-text"><strong>CBT System</strong><small>Computer Based Testing</small></span>
+      <img class="brand-logo brand-logo-lg" src="<?= e(url('assets/img/logo.png')) ?>" alt="Lead City University logo">
+      <span class="brand-text"><strong>CBT System</strong><small>Lead City University, Ibadan</small></span>
     </div>
