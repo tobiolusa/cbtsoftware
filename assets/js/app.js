@@ -130,6 +130,25 @@
     update();
   }
 
+  /* ---------- Bulk upload dropzone ---------- */
+  const dz = $('#dropzone');
+  if (dz) {
+    const input = $('#csv_file');
+    const show = () => {
+      const f = input.files[0];
+      dz.classList.toggle('has-file', !!f);
+      $('#dz-title').textContent = f ? f.name : 'Choose a CSV file or drag it here';
+      $('#dz-sub').textContent = f ? (f.size / 1024).toFixed(1) + ' KB · click to choose a different file' : 'CSV files only';
+    };
+    input.addEventListener('change', show);
+    ['dragenter', 'dragover'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('is-over'); }));
+    ['dragleave', 'drop'].forEach((ev) => dz.addEventListener(ev, () => dz.classList.remove('is-over')));
+    dz.addEventListener('drop', (e) => {
+      e.preventDefault();
+      if (e.dataTransfer.files.length) { input.files = e.dataTransfer.files; show(); }
+    });
+  }
+
   /* ---------- Result ring animation ---------- */
   $$('.score-ring .bar').forEach((bar) => {
     const target = bar.dataset.offset;
