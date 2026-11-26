@@ -4,6 +4,8 @@ A web-based Computer Based Test (CBT) system for running multiple-choice examina
 
 Built with plain **PHP 8, MySQL 8, HTML, CSS and vanilla JavaScript**. It has no frameworks and no Composer/npm dependencies, and runs on a standard XAMPP install.
 
+**Live demo:** https://cbtsoftware.up.railway.app
+
 ![Exam-taking interface](docs/screenshots/exam-take.png)
 
 ---
