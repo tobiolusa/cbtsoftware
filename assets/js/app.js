@@ -203,6 +203,47 @@
     if (document.hidden) onLeave();
     else if (blurCount > 0) toast('You left the exam window. This has been noted. Please stay on this page.', 'warn');
   });
+  /* --- Full-screen mode: exam is covered until the candidate enters full screen --- */
+  const gate = $('#fs-gate');
+  const rootEl = document.documentElement;
+  const fsSupported = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  const inFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  function showGate(returning) {
+    if (!gate || submitting) return;
+    gate.classList.toggle('is-warning', returning);
+    $('#fs-title').textContent = returning ? 'You left full screen' : 'This exam runs in full screen';
+    $('#fs-text').textContent = returning
+      ? 'Leaving full screen has been recorded. Return to full screen to continue your exam.'
+      : 'Your exam will open in full screen. Do not leave full screen or switch tabs until you submit — every exit is recorded.';
+    $('#fs-btn-text').textContent = returning ? 'Return to full screen' : 'Enter full screen and begin';
+    gate.hidden = false;
+    $('#btn-fullscreen').focus();
+  }
+  function hideGate() { if (gate) gate.hidden = true; }
+  function enterFullscreen() {
+    const req = rootEl.requestFullscreen || rootEl.webkitRequestFullscreen;
+    let p;
+    try { p = req.call(rootEl, { navigationUI: 'hide' }); } catch (err) { p = Promise.reject(err); }
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        hideGate();
+        toast('Your browser blocked full screen. Continue, but stay on this page.', 'warn');
+      });
+    }
+  }
+  function onFullscreenChange() {
+    if (inFullscreen()) { hideGate(); return; }
+    if (submitting) return;
+    if (!document.hidden) onLeave(); // a tab switch is already counted by visibilitychange
+    showGate(true);
+  }
+  if (fsSupported && gate) {
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+    $('#btn-fullscreen').addEventListener('click', enterFullscreen);
+    if (!inFullscreen()) showGate(false);
+  }
+
   window.addEventListener('beforeunload', (e) => {
     if (!submitting && pendingSaves > 0) { e.preventDefault(); e.returnValue = ''; }
   });
@@ -399,7 +440,7 @@
 
   /* --- Keyboard shortcuts --- */
   document.addEventListener('keydown', (e) => {
-    if ((modal && !modal.hidden) || !els.review.hidden) return;
+    if ((modal && !modal.hidden) || !els.review.hidden || (gate && !gate.hidden)) return;
     const k = e.key.toUpperCase();
     if (['A', 'B', 'C', 'D'].includes(k) && !e.metaKey && !e.ctrlKey) choose(k);
     else if (e.key === 'ArrowRight') els.next.click();
