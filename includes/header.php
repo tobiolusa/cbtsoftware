@@ -62,6 +62,7 @@ $initials = implode('', array_map(fn($w) => mb_substr($w, 0, 1), array_slice(pre
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="<?= e(url('assets/img/favicon.png')) ?>">
 <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
 <meta name="csrf-token" content="<?= e(csrfToken()) ?>">
 </head>
@@ -69,7 +70,7 @@ $initials = implode('', array_map(fn($w) => mb_substr($w, 0, 1), array_slice(pre
 <div class="app">
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="<?= e(url(dashboardPath($user['role']))) ?>">
-      <span class="brand-mark"><?= icon('logo', 18) ?></span>
+      <img class="brand-logo " src="<?= e(url('assets/img/logo.png')) ?>" alt="Lead City University logo">
       <span class="brand-text">
         <strong>CBT System</strong>
         <small><?= e(ucfirst($user['role'])) ?> workspace</small>
