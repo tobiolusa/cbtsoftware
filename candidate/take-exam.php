@@ -72,13 +72,14 @@ header('Cache-Control: no-store');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="<?= e(url('assets/img/favicon.png')) ?>">
 <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
 <meta name="csrf-token" content="<?= e(csrfToken()) ?>">
 </head>
 <body class="exam-body">
 <div class="exam-shell" id="exam-app">
   <header class="exam-top">
-    <span class="brand-mark"><?= icon('logo', 16) ?></span>
+    <img class="brand-logo brand-logo-sm" src="<?= e(url('assets/img/logo.png')) ?>" alt="Lead City University logo">
     <div class="exam-title">
       <strong><?= e($exam['title']) ?></strong>
       <span><?= e($exam['code']) ?> · <?= count($questions) ?> questions · <?= e(getCurrentUser()['full_name']) ?></span>
