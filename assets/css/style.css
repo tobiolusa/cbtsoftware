@@ -224,6 +224,12 @@ p { margin: 0; }
 .stat-meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
 .stat-meta b { color: var(--text-2); font-weight: 600; }
 .stat-accent { color: var(--primary); }
+.stats-filter { margin-bottom: 20px; }
+.stat-link { display: block; color: var(--text); box-shadow: none; transition: border-color .15s ease; }
+.stat-link:hover { color: var(--text); border-color: var(--line-strong); }
+.stat-link.is-active { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.stat-link.is-active .stat-label { color: var(--primary); }
+.stat-link .stat-value { font-size: 20px; margin-top: 2px; }
 
 .quick-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
 .quick-link {
