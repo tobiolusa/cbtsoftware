@@ -72,6 +72,7 @@ Seed data includes 4 subjects (CSC101–CSC401), 60 questions (15 per subject, m
 - **Instant saving.** Every answer is POSTed to `api/save-answer.php` (an upsert) as soon as it is picked, with automatic retries if the connection drops. A "Saving… / All answers saved" indicator shows the state.
 - **No page reloads.** All questions load once. Navigation, the colour-coded question grid (grey not visited, blue current, green answered, orange skipped) and the review screen all run client-side. Keyboard shortcuts: A–D to answer, ← → to move.
 - **Resume.** If the candidate closes the tab or loses connection, coming back restores the questions, answers and remaining time. If time ran out meanwhile, the attempt is graded automatically.
+- **Full-screen exams.** The exam opens behind a "Enter full screen and begin" screen (browsers only allow full screen after a click). If the candidate leaves full screen, the questions are hidden until they return. Browsers without full-screen support, such as iPhone Safari, skip this step.
 - **Anti-cheat basics.** Right-click, copy/paste and text selection are disabled. Leaving the tab shows a warning and is logged. A database unique key allows only one attempt per candidate per exam.
 - **Answer review.** Correct answers are shown on the result page only after the exam window closes, so they cannot leak to candidates who haven't sat the exam yet.
 
