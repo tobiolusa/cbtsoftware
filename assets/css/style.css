@@ -40,9 +40,10 @@
   --shadow-md: 0 2px 5px rgba(60, 66, 87, 0.08), 0 1px 1px rgba(0, 0, 0, 0.06);
   --shadow-lg: 0 15px 35px rgba(50, 50, 93, 0.12), 0 5px 15px rgba(0, 0, 0, 0.08);
 
+  --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sidebar-w: 248px;
   --topbar-h: 60px;
-  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -295,7 +296,7 @@ p { margin: 0; }
 .pill-warning { background: var(--warning-soft); color: var(--warning-text); border-color: #f3d9ae; }
 .pill-info { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-line); }
 .pill-neutral { background: var(--info-soft); color: var(--text-2); border-color: var(--line); }
-.pill-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+.pill-mono { font-family: var(--mono); font-weight: 600; }
 
 /* ---------- Toolbar / filters ---------- */
 .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -400,7 +401,7 @@ p { margin: 0; }
 .demo-creds { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 .demo-creds table { width: 100%; border-collapse: collapse; margin-top: 6px; }
 .demo-creds td { padding: 3px 0; }
-.demo-creds code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-2); }
+.demo-creds code { font-family: var(--mono); color: var(--text-2); }
 .demo-creds button { background: none; border: 0; padding: 0; color: var(--primary); font: inherit; font-weight: 500; cursor: pointer; }
 
 /* ---------- Modal ---------- */
@@ -501,8 +502,8 @@ p { margin: 0; }
 .dz-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; color: var(--primary); margin-bottom: 4px; }
 .paste-box { margin-top: 16px; }
 .paste-box summary { cursor: pointer; font-weight: 500; color: var(--primary); font-size: 13px; }
-.paste-box textarea { margin-top: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
-.import-help code, .field .hint code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--surface-3); padding: 1px 5px; border-radius: 4px; color: var(--text); }
+.paste-box textarea { margin-top: 10px; font-family: var(--mono); font-size: 12px; }
+.import-help code, .field .hint code { font-family: var(--mono); font-size: 12px; background: var(--surface-3); padding: 1px 5px; border-radius: 4px; color: var(--text); }
 .spec-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
 .spec-table td { padding: 7px 0; border-top: 1px solid var(--line); vertical-align: top; color: var(--text-2); }
 .spec-table td:first-child { padding-right: 10px; white-space: nowrap; }
