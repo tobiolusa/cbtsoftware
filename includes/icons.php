@@ -30,6 +30,8 @@ function icon(string $name, int $size = 16): string
         'filter'   => '<path d="M4 5h16l-6 7.5V19l-4 2v-8.5z"/>',
         'eye'      => '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
         'power'    => '<path d="M12 3v9"/><path d="M6.4 6.4a8 8 0 1 0 11.2 0"/>',
+        'upload'   => '<path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v4h16v-4"/>',
+        'download' => '<path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 16v4h16v-4"/>',
         'logo'     => '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12.5 2.5 2.5L16 9.5"/>',
     ];
     $p = $paths[$name] ?? '';
