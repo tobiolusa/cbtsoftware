@@ -108,4 +108,4 @@ cbt-system/
 
 - **"Database connection failed"**: MySQL isn't running, or the credentials in `config/database.php` are wrong.
 - **Timer looks off by hours**: the app uses the `Africa/Lagos` timezone (set in `includes/auth.php`). Change it to your local zone if needed.
-- **Fonts look different offline**: Inter loads from Google Fonts. Without internet access the system font is used instead.
+- **Fonts look different offline**: Geist and Geist Mono load from Google Fonts. Without internet access the system font is used instead.
