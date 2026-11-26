@@ -32,7 +32,8 @@ $truncate = fn(string $t) => mb_strlen($t) > 80 ? mb_substr($t, 0, 80) . '…' :
 $pageTitle = 'Question bank';
 $pageSubtitle = 'Multiple-choice questions used to build examinations.';
 $activeNav = 'questions';
-$pageActions = '<a class="btn btn-primary" href="' . e(url('examiner/add-question.php')) . '">' . icon('plus') . 'Add new question</a>';
+$pageActions = '<a class="btn btn-secondary" href="' . e(url('examiner/import-questions.php')) . '">' . icon('upload') . 'Bulk upload</a>'
+    . '<a class="btn btn-primary" href="' . e(url('examiner/add-question.php')) . '">' . icon('plus') . 'Add new question</a>';
 require __DIR__ . '/../includes/header.php';
 ?>
 <div class="toolbar">

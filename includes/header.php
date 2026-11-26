@@ -26,6 +26,7 @@ $nav = match ($user['role'] ?? '') {
         ]],
         ['Assessment', null, [
             ['list', 'Question bank', 'examiner/questions.php', 'questions'],
+            ['upload', 'Bulk upload', 'examiner/import-questions.php', 'import'],
             ['clipboard', 'Examinations', 'examiner/exams.php', 'exams'],
         ]],
     ],
@@ -36,6 +37,7 @@ $nav = match ($user['role'] ?? '') {
         ['Assessment', null, [
             ['list', 'Question bank', 'examiner/questions.php', 'questions'],
             ['plus', 'Add question', 'examiner/add-question.php', 'add-question'],
+            ['upload', 'Bulk upload', 'examiner/import-questions.php', 'import'],
             ['clipboard', 'Examinations', 'examiner/exams.php', 'exams'],
         ]],
     ],
